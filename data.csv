@@ -1,0 +1,5 @@
+level,message
+INFO,用户登录成功
+ERROR,数据库连接失败
+WARNING,接口响应慢
+INFO,用户退出登录

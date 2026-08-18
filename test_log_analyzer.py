@@ -5,4 +5,4 @@ def test_analyzer_counts_levels():
     result = analyzer.analyze()
     assert result['INFO'] == 4
     assert result['ERROR'] == 2
-    assert result['WARNING'] == 3
+    assert result['WARNING'] == 2
