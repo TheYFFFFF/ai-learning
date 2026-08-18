@@ -34,7 +34,16 @@
 
    - http://127.0.0.1:8000/analyze/log
    - http://127.0.0.1:8000/analyze/csv
+   - http://127.0.0.1:8000/docs
 
+返回示例：
+
+```json
+{
+  "INFO": 4,
+  "ERROR": 2,
+  "WARNING": 2
+}
 ## 测试
 
 python -m pytest
