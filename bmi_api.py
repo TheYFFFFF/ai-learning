@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from llm_client import client
+
 
 app = FastAPI()
 
@@ -14,3 +16,14 @@ def bmi(height: float, weight: float):
     else:
         category = "肥胖"
     return {"bmi": round(bmi_value, 2), "category": category}
+
+
+@app.get("/body_fat")
+def body_fat(gender: str, age: int, height: float, weight: float):
+    resp = client.chat.completions.create(
+        model="deepseek-v4-flash",
+        messages=[
+            {"role":"user","content": f"根据以下信息计算体脂率：性别={gender}, 年龄={age}, 身高={height}, 体重={weight}"},
+        ],
+    )
+    return {"answer": resp.choices[0].message.content}
