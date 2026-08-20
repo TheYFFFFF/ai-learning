@@ -47,6 +47,8 @@
   "ERROR": 2,
   "WARNING": 2
 }
+```
+
 ## 测试
 
 python -m pytest
