@@ -17,7 +17,7 @@ class DataProcessor:
         raise NotImplementedError("子类必须实现 analyze 方法")
 
 
-class LogAnalyzer(DataProcessor):    # 填空：继承谁？
+class LogAnalyzer(DataProcessor):    
     def read_lines(self):
         with open(self.path, encoding="utf-8") as f:
             yield from f

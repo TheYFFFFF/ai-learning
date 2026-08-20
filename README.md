@@ -8,7 +8,8 @@
 - 统计 CSV 文件中的级别分布
 - 通过 HTTP 接口返回统计结果
 - 使用 pytest 保证核心逻辑正确
-
+- 统计客户反馈 CSV 数据
+- 使用大模型对客户反馈自动分类
 ## 技术栈
 
 - Python
@@ -35,6 +36,8 @@
    - http://127.0.0.1:8000/analyze/log
    - http://127.0.0.1:8000/analyze/csv
    - http://127.0.0.1:8000/docs
+   - http://127.0.0.1:8000/feedback/stats
+   - http://127.0.0.1:8000/feedback/classify
 
 返回示例：
 
@@ -55,3 +58,5 @@ python -m pytest
 - csv_processor.py  CSV 分析
 - test_log_analyzer.py  日志分析测试
 - test_csv_processor.py  CSV 分析测试
+- feedback_processor.py  客户反馈统计
+- classifier.py  客户反馈分类

@@ -3,6 +3,8 @@ from fastapi import FastAPI
 from csv_processor import CsvProcessor
 from log_processor import LogAnalyzer
 from llm_client import client
+from classifier import classify_feedback
+from feedback_processor import FeedbackProcessor
 
 app = FastAPI()
 
@@ -48,3 +50,13 @@ def extract(text: str):
         ],
     )
     return json.loads(resp.choices[0].message.content)
+
+@app.get("/feedback/stats")
+def feedback_stats():
+    processor = FeedbackProcessor("feedback.csv")   
+    return processor.stats()                 
+
+
+@app.get("/feedback/classify")
+def feedback_classify(text: str):
+    return classify_feedback(text)                      
